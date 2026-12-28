@@ -1,16 +1,40 @@
-# Hocon grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+# tree-sitter-hocon
 
-## Syntax highlighting
-Tree-sitter highting in neovim: ![image](https://user-images.githubusercontent.com/14187674/149541157-651517b5-716a-40a3-9d58-28f2bd86dd1b.png)
-For highlighting to work you need to tell neovim to set right filetype. To do it put this in your init.lua:  
-```lua
-local hocon_group = vim.api.nvim_create_augroup("hocon", { clear = true })
-vim.api.nvim_create_autocmd(
-  { 'BufNewFile', 'BufRead' }, 
-  { group = hocon_group, pattern = '*/resources/*.conf', command = 'set ft=hocon' }
-)
+[![CI](https://github.com/grammar-grove/tree-sitter-hocon/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-hocon/actions/workflows/ci.yml)
+
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for HOCON, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
+
+## Origin
+
+Forked from [antosha417/tree-sitter-hocon](https://github.com/antosha417/tree-sitter-hocon) and detached from its fork
+network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the
+last synced commit.
+
+`grammar.js` extends the JSON grammar; `grammar/json.js` is vendored from
+[tree-sitter-json](https://github.com/grammar-grove/tree-sitter-json) at the revision listed in `bases.toml`.
+
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-## Useful links
-[hocon-playground](https://hocon-playground.herokuapp.com/)  
-[hocon-description](https://github.com/lightbend/config/blob/master/HOCON.md)
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' and tree-sitter-json copyrights retained.

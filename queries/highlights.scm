@@ -34,4 +34,3 @@
 
 [ "," ] @punctuation.delimiter
 (unquoted_path "." @punctuation.delimiter)
-
